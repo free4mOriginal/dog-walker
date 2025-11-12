@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dog Walker • Cat Care</title>
+  <meta name="description" content="Local dog walking and cat care — reliable, friendly, insured. Same-day walks, drop‑ins, and overnight care available." />
+  <meta property="og:title" content="Dog Walker • Cat Care" />
+  <meta property="og:description" content="Local dog walking and cat care — reliable, friendly, insured. Same-day walks, drop‑ins, and overnight care available." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/your-photo.jpg" /> <!-- TODO: replace with your hosted image path -->
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a; /* slate-900 */
+      --muted: #475569; /* slate-600 */
+      --brand: #0ea5e9; /* sky-500 */
+      --card: #f8fafc; /* slate-50 */
+      --ring: rgba(14,165,233,.25);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text); }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 960px; padding: 2rem; margin: 0 auto; }
+    header { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: center; margin-top: 1rem; }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
+    .card { background: var(--card); border-radius: 1rem; padding: 1.25rem; border: 1px solid #e2e8f0; }
+    .shadow { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(2,6,23,.06); }
+    .pill { display: inline-block; padding: .25rem .6rem; border-radius: 999px; border: 1px solid #cbd5e1; color: var(--muted); font-size: .85rem; }
+    .btn { display: inline-block; padding: .8rem 1.1rem; border-radius: .75rem; background: var(--brand); color: #fff; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 2px 10px var(--ring); }
+    .btn:focus { outline: 3px solid var(--ring); outline-offset: 2px; }
+    .grid { display: grid; gap: 1rem; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    h1 { font-size: clamp(1.8rem, 2.2vw + 1rem, 3rem); margin: 0 0 .5rem; }
+    h2 { font-size: clamp(1.3rem, 1.2vw + .9rem, 1.8rem); margin: 1.8rem 0 .75rem; }
+    p { line-height: 1.6; margin: .5rem 0 1rem; }
+    ul { margin: .25rem 0 1rem 1.25rem; }
+    li { margin: .25rem 0; }
+    .muted { color: var(--muted); }
+    .avatar { width: 100%; border-radius: 1rem; border: 1px solid #e2e8f0; }
+    .qr { display: inline-flex; background: #fff; padding: 10px; border-radius: .75rem; border: 1px solid #e2e8f0; }
+    footer { margin: 2.5rem 0 0; padding: 1.25rem 0 3rem; color: var(--muted); font-size: .95rem; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    /* FLYER MODE (when ?flyer=1) */
+    body.flyer { background: #fff; color: #000; }
+    .flyer .container { max-width: 8.5in; padding: 0.75in; }
+    .flyer .only-flyer { display: block; }
+    .flyer .only-site { display: none; }
+    .only-flyer { display: none; }
+    .flyer h1.flyer-title { font-size: 3rem; text-align: center; margin-bottom: 1.5rem; }
+    .flyer .qr-huge { display: grid; place-items: center; margin-top: 1rem; }
+    .flyer .qr-huge .qr { padding: 0; border: none; }
+    .print-hint { text-align: center; font-size: .95rem; color: #555; margin-top: .75rem; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body.flyer .container { padding: 0.5in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- FLYER VIEW -->
+    <section class="only-flyer" id="flyer">
+      <h1 class="flyer-title">Dog walker, cat care</h1>
+      <div class="qr-huge">
+        <div id="flyer-qr" class="qr"></div>
+      </div>
+      <p class="print-hint">Scan for details, rates, and booking.</p>
+    </section>
+
+    <!-- WEBSITE VIEW -->
+    <header class="only-site">
+      <span class="pill">Local • Reliable • Kind</span>
+      <h1>Dog walking & cat care you can count on</h1>
+      <p class="muted">Dependable daily walks, drop‑in visits, litter refresh, medications, and loving attention. Flexible scheduling, clear communication, and plenty of photos from each visit.</p>
+    </header>
+
+    <main class="only-site">
+      <section class="hero">
+        <div class="card shadow">
+          <h2>Hi, I’m <span class="your-name">[Your Name]</span>.</h2>
+          <p>I'm a patient, detail‑oriented pet caregiver with <strong>[X+ years]</strong> of experience supporting dogs and cats of all ages and temperaments. I focus on safety, routine, and keeping your animals calm and happy while you're away.</p>
+          <ul>
+            <li>Daily and occasional <strong>dog walks</strong> (15, 30, 45 minutes)</li>
+            <li><strong>Cat care</strong> drop‑ins (feeding, litter, play, meds)</li>
+            <li><strong>Puppy</strong> potty breaks & basic reinforcement</li>
+            <li><strong>Senior</strong> support and medication reminders</li>
+            <li>Photo & text updates every visit</li>
+          </ul>
+
+          <div class="grid grid-2">
+            <a id="emailLinkTop" class="btn" href="mailto:youremail@example.com?subject=Pet%20Care%20Inquiry">Email to book</a>
+            <a class="btn" href="#contact" style="background:#0c4a6e">See availability</a>
+          </div>
+        </div>
+        <aside>
+          <img class="avatar shadow" src="/your-photo.jpg" alt="Photo of [Your Name] walking a dog" />
+          <p class="muted" style="margin-top:.5rem">Replace this image with your own photo (recommended square, ~1200×1200px).</p>
+          <div class="card shadow" style="margin-top:1rem">
+            <h3>Scan to return to this page</h3>
+            <div id="inline-qr" class="qr"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid grid-3">
+        <div class="card shadow">
+          <h3>Rates</h3>
+          <ul>
+            <li>Dog walk — 15 min: <strong>$[xx]</strong></li>
+            <li>Dog walk — 30 min: <strong>$[xx]</strong></li>
+            <li>Dog walk — 45 min: <strong>$[xx]</strong></li>
+            <li>Cat drop‑in — 20–30 min: <strong>$[xx]</strong></li>
+            <li>Key pickup / meet & greet: <strong>$0</strong></li>
+          </ul>
+          <p class="muted">Add’l pets +$[x]. Holiday rates available. Ask about recurring‑schedule discounts.</p>
+        </div>
+        <div class="card shadow">
+          <h3>Service area</h3>
+          <p><strong>[Neighborhoods/ZIPs]</strong> in <strong>[City]</strong>. If you’re nearby, reach out — I can often accommodate.</p>
+          <p class="muted">Fully insured. References available on request.</p>
+        </div>
+        <div class="card shadow">
+          <h3>What clients say</h3>
+          <ul>
+            <li>“[Short testimonial about reliability].” — <em>[Name]</em></li>
+            <li>“[Short testimonial about communication].” — <em>[Name]</em></li>
+            <li>“[Short testimonial about care].” — <em>[Name]</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card shadow" id="policies">
+        <h2>Policies</h2>
+        <ul>
+          <li><strong>Meet & greet</strong> (free, 15–20 min) before first booking.</li>
+          <li>Please <strong>book 24–48 hours ahead</strong> when possible; same‑day often available.</li>
+          <li><strong>Keys/access</strong>: lockbox preferred or one spare key retained securely.</li>
+          <li><strong>Cancellations</strong>: free up to 12 hours before start; within 12 hours, 50% of visit.</li>
+          <li><strong>Safety first</strong>: well‑fitted harness/collar required; weather adjustments as needed.</li>
+        </ul>
+      </section>
+
+      <section class="card shadow" id="contact">
+        <h2>Contact & booking</h2>
+        <p>Email: <a id="emailLink" href="mailto:youremail@example.com?subject=Pet%20Care%20Inquiry">youremail@example.com</a></p>
+        <p class="muted">In your message, include your neighborhood, pet’s name/age/breed, and the dates/times you need. I’ll reply quickly with availability and next steps.</p>
+      </section>
+    </main>
+
+    <footer class="only-site">
+      <div class="grid grid-2">
+        <div>
+          <p>© <span id="year"></span> <span class="your-name">[Your Name]</span>. All rights reserved.</p>
+        </div>
+        <div style="text-align:right">
+          <a class="no-print" href="?flyer=1" title="Open printable flyer">Printable QR flyer</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightweight QRCode generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgI/0fGqQbjrG3K9Ywq2t1C7PZbzy6uP7c8dQKOn1QG0DkV+6bE7n0q9wz0Wj9b3kR8fKkK0vWZ8mJb+8FQ8g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (function() {
+      const params = new URLSearchParams(location.search);
+      const flyerMode = params.get('flyer') === '1';
+
+      // Base URL for QR (strip query/hash so the code points to the main info page)
+      const baseUrl = location.origin + location.pathname;
+
+      // Populate year
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+
+      // Update email link text from href so you only edit once.
+      function syncEmailLinks() {
+        const email = document.getElementById('emailLink');
+        const emailTop = document.getElementById('emailLinkTop');
+        if (email) {
+          const href = new URL(email.href);
+          const address = href.pathname.replace(/^\//,'');
+          email.textContent = address;
+          document.querySelectorAll('.your-email').forEach(el => el.textContent = address);
+        }
+        if (emailTop && email) emailTop.href = email.href;
+      }
+
+      syncEmailLinks();
+
+      // Render QR codes
+      function makeQR(elId, url, size=180) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = '';
+        new QRCode(el, { text: url, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
+      }
+
+      // Inline QR always points to the base (info) URL
+      makeQR('inline-qr', baseUrl, 160);
+
+      // Flyer-specific behavior
+      if (flyerMode) {
+        document.body.classList.add('flyer');
+        // Generate a large QR code for the flyer
+        makeQR('flyer-qr', baseUrl, 540);
+        // Improve print crispness by delaying slightly (some browsers rasterize better post-layout)
+        setTimeout(() => { window.focus(); }, 50);
+      }
+    })();
+  </script>
+
+  <!--
+  ===================== QUICK START =====================
+  1) Replace placeholders:
+     - [Your Name] (class="your-name")
+     - youremail@example.com (in the #contact link)
+     - /your-photo.jpg (header image path)
+     - Rates, service area, policies, testimonials
+  2) Deploy: drag this single file to a new Netlify site (or drop a folder). Netlify will serve index.html by default.
+  3) Print the flyer: open yoursite.netlify.app/?flyer=1 and print (Letter, portrait). The flyer shows only “Dog walker, cat care” + a large QR to your info page.
+  4) To place a QR on a physical flyer that isn’t this one, use the QR at /?flyer=1 or the small QR rendered on the site. You can right‑click and “Save image as…” to reuse.
+  5) Optional: set a custom domain in Netlify for a cleaner QR destination.
+  =======================================================
+  -->
+</body>
+</html>
